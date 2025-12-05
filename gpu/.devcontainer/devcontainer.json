@@ -1,0 +1,18 @@
+{
+    "name": "gpu",
+    "dockerFile": "../Dockerfile",
+    "context": "..",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-toolsai.jupyter"
+            ]
+        }
+    },
+    "runArgs": [
+        "--network", "host",
+        "--gpus", "all"
+    ],
+    "remoteUser": "root"
+}

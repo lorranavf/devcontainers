@@ -1,0 +1,11 @@
+{
+    "name": "rsync",
+    "dockerFile": "./Dockerfile",
+    "context": ".",
+    "runArgs": [ 
+        "--network", "host",
+        "-u", "${localEnv:USER}:${localEnv:USER}"
+    ],
+    "remoteUser": "root",
+    "postCreateCommand": "chown -R ${localEnv:USER}:${localEnv:USER} /workspace"
+}
